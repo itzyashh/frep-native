@@ -1,11 +1,14 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 
 const SIZE = 56;
+const ICON_SIZE = 40;
+
+/** Same artwork as the middle tab icon in the `tabs` style; tinted per theme below. */
+const ICON = require('@/assets/images/tabs/quick-action.png');
 
 /** iOS 26+ only; Android and older iOS fall back to the solid button. */
 const HAS_GLASS = isLiquidGlassAvailable();
@@ -56,7 +59,7 @@ export function QuickActionFab({ placement, onPress }: QuickActionFabProps) {
         {HAS_GLASS ? (
           // Same material as the native tab bar; `isInteractive` adds the system press shimmer.
           <GlassView glassEffectStyle="regular" isInteractive style={styles.fab}>
-            <MaterialCommunityIcons name="silverware-fork-knife" size={24} color={colors.text} />
+            <Image source={ICON} style={[styles.icon, { tintColor: colors.text }]} />
           </GlassView>
         ) : (
           <View
@@ -66,7 +69,7 @@ export function QuickActionFab({ placement, onPress }: QuickActionFabProps) {
               { backgroundColor: colors.fab, borderColor: colors.background },
             ]}
           >
-            <MaterialCommunityIcons name="silverware-fork-knife" size={24} color={colors.fabIcon} />
+            <Image source={ICON} style={[styles.icon, { tintColor: colors.fabIcon }]} />
           </View>
         )}
       </Pressable>
@@ -87,6 +90,10 @@ const styles = StyleSheet.create({
     borderRadius: SIZE / 2,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  icon: {
+    width: ICON_SIZE,
+    height: ICON_SIZE,
   },
   solid: {
     borderWidth: 3,

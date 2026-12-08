@@ -53,7 +53,13 @@ export default function TabsLayout() {
           disabled={style === 'centered'}
           accessibilityLabel={style === 'tabs' ? 'Quick actions' : ''}
         >
-          {style === 'tabs' && <NativeTabs.Trigger.Icon sf="fork.knife" md="restaurant" />}
+          {style === 'tabs' && (
+            // Custom crossed fork & knife in a plate; `template` tints it like the other tab icons.
+            <NativeTabs.Trigger.Icon
+              src={require('@/assets/images/tabs/quick-action.png')}
+              renderingMode="template"
+            />
+          )}
           <NativeTabs.Trigger.Label hidden />
         </NativeTabs.Trigger>
 
