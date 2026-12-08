@@ -1,7 +1,7 @@
 import type { Meal } from '@/types/meals';
 
 // TODO: replace with real data per selected date.
-// Photos: Wikimedia Commons, see assets/images/meals/CREDITS.md.
+// Photos: Wikimedia Commons and AI-generated, see assets/images/meals/CREDITS.md.
 export const mockMeals: Meal[] = [
   {
     id: 'breakfast',

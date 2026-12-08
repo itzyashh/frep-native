@@ -21,6 +21,7 @@ const light = {
   surface: '#FFFFFF',
   surfaceMuted: '#F7F7F7', // "Skip" button
   overlay: 'rgba(0, 0, 0, 0.5)',
+  glassTint: 'rgba(255, 255, 255, 0.18)', // light frosting on header glass (menu, day pills)
 
   // Text
   text: '#1A1A1A',
@@ -83,6 +84,7 @@ const dark: ThemeColors = {
   surface: '#1E1E1E',
   surfaceMuted: '#262626',
   overlay: 'rgba(0, 0, 0, 0.7)',
+  glassTint: 'rgba(255, 255, 255, 0.08)',
 
   // Text
   text: '#F2F2F2',

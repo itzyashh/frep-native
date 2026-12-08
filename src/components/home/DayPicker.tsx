@@ -66,10 +66,10 @@ export function DayPicker({
               style={styles.dayPressable}
             >
               {HAS_LIQUID_GLASS ? (
-                // Selected day is glass tinted with the brand green; the rest are clear glass.
+                // Selected day is glass tinted with the brand green; the rest get a soft white frosting (`glassTint`).
                 <GlassView
                   glassEffectStyle="regular"
-                  tintColor={selected ? colors.primary : undefined}
+                  tintColor={selected ? colors.primary : colors.glassTint}
                   isInteractive
                   style={[styles.day, selected && styles.daySelectedShadow]}
                 >

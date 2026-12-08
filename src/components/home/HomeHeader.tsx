@@ -38,7 +38,7 @@ export function HomeHeader({ title = "This week's plan", onMenuPress, onMenuLong
         style={({ pressed }) => [pressed && !HAS_LIQUID_GLASS && styles.pressed]}
       >
         {HAS_LIQUID_GLASS ? (
-          <GlassView glassEffectStyle="regular" isInteractive style={styles.menuButton}>
+          <GlassView glassEffectStyle="regular" tintColor={colors.glassTint} isInteractive style={styles.menuButton}>
             <MenuIcon color={colors.text} />
             <ThemedText style={styles.menuLabel}>Menu</ThemedText>
           </GlassView>
