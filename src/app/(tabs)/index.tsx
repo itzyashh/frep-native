@@ -57,7 +57,7 @@ export default function HomeScreen() {
       <GradientBackground />
 
       {/* Pinned header: draws the same gradient (aligned at top: 0) so content scrolls underneath it. */}
-      <View style={[styles.pinned, scrolled && styles.pinnedShadow]}>
+      <View style={[styles.pinned]}>
         <View style={[styles.pinnedInner, { paddingTop: insets.top }]}>
           <GradientBackground />
           {/* Long-press Menu switches tab bar style while we compare the three layouts. */}
