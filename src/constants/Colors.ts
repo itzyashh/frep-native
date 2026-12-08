@@ -1,8 +1,10 @@
 /**
  * App color palette, derived from the "This week's plan" (Meals) screen.
+ * Light and dark themes share the same keys so components can switch freely.
+ * Use via the `useThemeColors()` hook in `@/hooks/useThemeColors`.
  */
 
-export const Colors = {
+const light = {
   // Brand greens
   primary: '#8DC63F', // selected day pill, header gradient top
   primaryDark: '#2E6B34', // feedback card icon background, active tab icon
@@ -12,7 +14,7 @@ export const Colors = {
   primarySoft: '#E3EFC9', // "+" icon circle background
 
   // Header gradient (top -> bottom)
-  headerGradient: ['#ADD34C', '#DCEBB5', '#F2F2F2'] as const,
+  headerGradient: ['#ADD34C', '#DCEBB5', '#F2F2F2'] as readonly [string, string, string],
 
   // Backgrounds & surfaces
   background: '#F2F2F2',
@@ -43,6 +45,7 @@ export const Colors = {
   tabActive: '#2E6B34',
   tabInactive: '#9A9A9A',
   fab: '#1A1A1A', // center floating action button
+  fabIcon: '#FFFFFF',
 
   // Tag chips
   tagBackground: '#EEF5DC',
@@ -52,8 +55,66 @@ export const Colors = {
   success: '#4CAF50',
   warning: '#F2C14E',
   error: '#E53935',
-} as const;
+};
 
-export type ColorName = keyof typeof Colors;
+export type ThemeColors = typeof light;
+
+const dark: ThemeColors = {
+  // Brand greens
+  primary: '#8DC63F',
+  primaryDark: '#3F8A46',
+  primaryText: '#A6D86A',
+  primaryLight: '#1F2A14',
+  primarySoft: '#2A3A1A',
+  primaryBorder: '#4F6E24',
+
+  // Header gradient (top -> bottom)
+  headerGradient: ['#3D5A16', '#1C2413', '#121212'],
+
+  // Backgrounds & surfaces
+  background: '#121212',
+  surface: '#1E1E1E',
+  overlay: 'rgba(0, 0, 0, 0.7)',
+
+  // Text
+  text: '#F2F2F2',
+  textSecondary: '#BDBDBD',
+  textMuted: '#8A8A8A',
+  textInverse: '#1A1A1A',
+  sectionLabel: '#9E9E9E',
+
+  // Borders & dividers
+  border: '#2C2C2C',
+  divider: '#333333',
+  dashedBorder: '#3D3D3D',
+
+  // Accents
+  accent: '#F2C14E',
+  star: '#F5B731',
+  vegIndicator: '#4CAF50',
+  heart: '#FFFFFF',
+  secondary: '#7B6EF0',
+
+  // Tab bar
+  tabBarBackground: '#1E1E1E',
+  tabActive: '#A6D86A',
+  tabInactive: '#7A7A7A',
+  fab: '#F2F2F2',
+  fabIcon: '#1A1A1A',
+
+  // Tag chips
+  tagBackground: '#24331A',
+  tagText: '#A6D86A',
+
+  // Feedback states
+  success: '#66BB6A',
+  warning: '#F2C14E',
+  error: '#EF5350',
+};
+
+export const Colors = { light, dark } as const;
+
+export type ThemeName = keyof typeof Colors;
+export type ColorName = keyof ThemeColors;
 
 export default Colors;
