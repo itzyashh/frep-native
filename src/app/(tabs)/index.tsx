@@ -6,6 +6,7 @@ import { GradientBackground } from '@/components/GradientBackground';
 import { DayPicker } from '@/components/home/DayPicker';
 import { HomeHeader } from '@/components/home/HomeHeader';
 import { MealSection } from '@/components/meals/MealSection';
+import { QUICK_ACTION_FAB_CLEARANCE, QuickActionFab } from '@/components/meals/QuickActionFab';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import { mockMeals } from '@/data/mockMeals';
@@ -69,7 +70,9 @@ export default function HomeScreen() {
       </View>
 
       <ScrollView
-        contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
+        contentContainerStyle={styles.scrollContent}
+        // iOS: insets content for the floating native tab bar.
+        contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
         onScroll={(e) => {
@@ -91,6 +94,9 @@ export default function HomeScreen() {
           ))}
         </View>
       </ScrollView>
+
+      {/* TODO: wire to the real quick action. */}
+      <QuickActionFab />
     </ThemedView>
   );
 }
@@ -98,6 +104,9 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: 24 + QUICK_ACTION_FAB_CLEARANCE,
   },
   pinned: {
     zIndex: 1,
