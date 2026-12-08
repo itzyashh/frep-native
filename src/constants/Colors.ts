@@ -19,6 +19,7 @@ const light = {
   // Backgrounds & surfaces
   background: '#F2F2F2',
   surface: '#FFFFFF',
+  surfaceMuted: '#F7F7F7', // "Skip" button
   overlay: 'rgba(0, 0, 0, 0.5)',
 
   // Text
@@ -39,6 +40,10 @@ const light = {
   badgeIcon: '#1A1A1A', // clock icon on the yellow badge
   star: '#F5B731', // rating star
   vegIndicator: '#2E8B3A', // veg square marker
+  eggIndicator: '#D98A1F', // egg square marker
+  nonVegIndicator: '#B3261E', // non-veg square marker
+  highlight: '#F2C14E', // reminder banner + border on dishes that need prep
+  highlightText: '#2B2100',
   heart: '#FFFFFF',
   secondary: '#5B4CE0', // purple pill (status bar)
 
@@ -76,6 +81,7 @@ const dark: ThemeColors = {
   // Backgrounds & surfaces
   background: '#121212',
   surface: '#1E1E1E',
+  surfaceMuted: '#262626',
   overlay: 'rgba(0, 0, 0, 0.7)',
 
   // Text
@@ -96,6 +102,10 @@ const dark: ThemeColors = {
   badgeIcon: '#1A1A1A',
   star: '#F5B731',
   vegIndicator: '#4CAF50',
+  eggIndicator: '#E59B33',
+  nonVegIndicator: '#E0574F',
+  highlight: '#D9A93A',
+  highlightText: '#1A1400',
   heart: '#FFFFFF',
   secondary: '#7B6EF0',
 

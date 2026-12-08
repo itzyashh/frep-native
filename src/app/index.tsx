@@ -1,18 +1,24 @@
 import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GradientBackground } from '@/components/GradientBackground';
 import { DayPicker } from '@/components/home/DayPicker';
 import { HomeHeader } from '@/components/home/HomeHeader';
+import { MealSection } from '@/components/meals/MealSection';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { mockMeals } from '@/data/mockMeals';
+import type { MealStatus } from '@/types/meals';
 import { addDays, formatLongDate, getWeekDays, startOfDay, startOfWeek, toDateKey } from '@/utils/date';
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const [selectedDate, setSelectedDate] = useState(() => startOfDay(new Date()));
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
+  const [favorites, setFavorites] = useState<ReadonlySet<string>>(() => new Set());
+  // Keyed by `${dateKey}:${mealId}` so each day keeps its own status.
+  const [statuses, setStatuses] = useState<Record<string, MealStatus>>({});
 
   // TODO: replace with real data (days that still have meals to log).
   const markedDates = useMemo(
@@ -21,15 +27,27 @@ export default function HomeScreen() {
   );
 
   const changeWeek = (offset: number) => {
-    const nextWeekStart = addDays(weekStart, offset * 7);
-    setWeekStart(nextWeekStart);
+    setWeekStart(addDays(weekStart, offset * 7));
     setSelectedDate((date) => addDays(date, offset * 7));
   };
 
+  const toggleFavorite = (dishId: string) =>
+    setFavorites((prev) => {
+      const next = new Set(prev);
+      if (next.has(dishId)) next.delete(dishId);
+      else next.add(dishId);
+      return next;
+    });
+
+  const dateKey = toDateKey(selectedDate);
+
   return (
     <ThemedView style={styles.container}>
-      <GradientBackground />
-      <View style={{ paddingTop: insets.top }}>
+      <ScrollView
+        contentContainerStyle={{ paddingTop: insets.top, paddingBottom: insets.bottom + 32 }}
+        showsVerticalScrollIndicator={false}
+      >
+        <GradientBackground />
         <HomeHeader />
         <View style={styles.dayPicker}>
           <DayPicker
@@ -44,7 +62,20 @@ export default function HomeScreen() {
         <ThemedText type="subtitle" style={styles.selectedDate}>
           {formatLongDate(selectedDate)}
         </ThemedText>
-      </View>
+
+        <View style={styles.meals}>
+          {mockMeals.map((meal) => (
+            <MealSection
+              key={meal.id}
+              meal={meal}
+              status={statuses[`${dateKey}:${meal.id}`] ?? 'planned'}
+              onStatusChange={(status) => setStatuses((prev) => ({ ...prev, [`${dateKey}:${meal.id}`]: status }))}
+              isFavorite={(id) => favorites.has(id)}
+              onToggleFavorite={toggleFavorite}
+            />
+          ))}
+        </View>
+      </ScrollView>
     </ThemedView>
   );
 }
@@ -59,5 +90,10 @@ const styles = StyleSheet.create({
   selectedDate: {
     marginTop: 24,
     paddingHorizontal: 16,
+  },
+  meals: {
+    marginTop: 20,
+    paddingHorizontal: 16,
+    gap: 32,
   },
 });
