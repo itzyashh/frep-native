@@ -1,0 +1,83 @@
+import { StyleSheet, Text, type TextProps } from 'react-native';
+
+import type { ThemeColor } from '@/constants/Colors';
+import { useThemeColor } from '@/hooks/useThemeColors';
+
+export type ThemedTextProps = TextProps & {
+  type?: 'default' | 'title' | 'subtitle' | 'heading' | 'sectionLabel' | 'small' | 'smallBold' | 'link';
+  /** Palette color used for the text (default depends on `type`). */
+  themeColor?: ThemeColor;
+  lightColor?: string;
+  darkColor?: string;
+};
+
+const defaultColorForType: Partial<Record<NonNullable<ThemedTextProps['type']>, ThemeColor>> = {
+  sectionLabel: 'sectionLabel',
+  link: 'primaryText',
+};
+
+export function ThemedText({
+  style,
+  type = 'default',
+  themeColor,
+  lightColor,
+  darkColor,
+  ...rest
+}: ThemedTextProps) {
+  const color = useThemeColor(
+    { light: lightColor, dark: darkColor },
+    themeColor ?? defaultColorForType[type] ?? 'text',
+  );
+
+  return <Text style={[{ color }, styles[type], style]} {...rest} />;
+}
+
+const styles = StyleSheet.create({
+  // Body text, e.g. "Week one is done. One tap helps us get it right."
+  default: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: '400',
+  },
+  // Screen title, e.g. "This week's plan"
+  title: {
+    fontSize: 28,
+    lineHeight: 34,
+    fontWeight: '500',
+  },
+  // e.g. "Wednesday, 9 Dec"
+  subtitle: {
+    fontSize: 20,
+    lineHeight: 28,
+    fontWeight: '400',
+  },
+  // Card headings, e.g. "Hara Pyaz Paratha"
+  heading: {
+    fontSize: 20,
+    lineHeight: 26,
+    fontWeight: '700',
+  },
+  // Section dividers, e.g. "BREAKFAST"
+  sectionLabel: {
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '700',
+    letterSpacing: 1.2,
+    textTransform: 'uppercase',
+  },
+  small: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: '400',
+  },
+  smallBold: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: '700',
+  },
+  link: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontWeight: '500',
+  },
+});

@@ -117,4 +117,9 @@ export const Colors = { light, dark } as const;
 export type ThemeName = keyof typeof Colors;
 export type ColorName = keyof ThemeColors;
 
+/** Color names whose value is a single color string (excludes gradients). */
+export type ThemeColor = {
+  [K in ColorName]: ThemeColors[K] extends string ? K : never;
+}[ColorName];
+
 export default Colors;
