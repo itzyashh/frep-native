@@ -7,7 +7,7 @@ that doesn't suit the app.
 
 | File | Source (Wikimedia Commons) | License |
 |---|---|---|
-| hara-pyaz-paratha.jpg | [File:Paratha is a dough fried flatbread native to India and Pakistan.jpg](https://commons.wikimedia.org/wiki/File:Paratha_is_a_dough_fried_flatbread_native_to_India_and_Pakistan.jpg) | CC BY-SA 4.0 |
+| hara-pyaz-paratha.jpg | Supplied by the project owner (not Wikimedia; source not recorded, confirm rights before release) | — |
 | dhaniya-pudina-chutney.jpg | [File:Green Chutney.jpg](https://commons.wikimedia.org/wiki/File:Green_Chutney.jpg) | CC BY-SA 4.0 |
 | batata-bhaji.jpg | [File:Batata bhaji and chai-Pune-Maharashtra.jpg](https://commons.wikimedia.org/wiki/File:Batata_bhaji_and_chai-Pune-Maharashtra.jpg) | CC BY-SA 4.0 |
 | chapati.jpg | [File:Chapati-1.jpg](https://commons.wikimedia.org/wiki/File:Chapati-1.jpg) | CC0 |
