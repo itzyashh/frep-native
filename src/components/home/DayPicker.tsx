@@ -1,10 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { GlassView } from 'expo-glass-effect';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/ThemedText';
 import { Fonts } from '@/constants/Fonts';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { HAS_LIQUID_GLASS } from '@/utils/glass';
 import { getWeekDays, isSameDay, startOfDay, toDateKey, weekdayInitial } from '@/utils/date';
 import { useMetrics, type Metrics } from '@/utils/metrics';
 
@@ -40,21 +42,8 @@ export function DayPicker({
           const selected = isSameDay(date, selectedDate);
           const isPast = date < today;
           const textColor = selected ? colors.textInverseOnPrimary : isPast ? colors.textMuted : colors.text;
-
-          return (
-            <Pressable
-              key={toDateKey(date)}
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
-              accessibilityLabel={date.toDateString()}
-              onPress={() => onSelectDate(date)}
-              style={[
-                styles.day,
-                selected
-                  ? [styles.daySelected, { backgroundColor: colors.primary }]
-                  : { backgroundColor: colors.surface, borderColor: colors.border },
-              ]}
-            >
+          const content = (
+            <>
               <ThemedText style={[styles.dayLetter, selected && styles.bold, { color: textColor }]}>
                 {weekdayInitial(date)}
               </ThemedText>
@@ -64,6 +53,40 @@ export function DayPicker({
               <View style={styles.badgeSlot}>
                 {markedDates?.has(toDateKey(date)) && <ClockBadge />}
               </View>
+            </>
+          );
+
+          return (
+            <Pressable
+              key={toDateKey(date)}
+              accessibilityRole="button"
+              accessibilityState={{ selected }}
+              accessibilityLabel={date.toDateString()}
+              onPress={() => onSelectDate(date)}
+              style={styles.dayPressable}
+            >
+              {HAS_LIQUID_GLASS ? (
+                // Selected day is glass tinted with the brand green; the rest are clear glass.
+                <GlassView
+                  glassEffectStyle="regular"
+                  tintColor={selected ? colors.primary : undefined}
+                  isInteractive
+                  style={[styles.day, selected && styles.daySelectedShadow]}
+                >
+                  {content}
+                </GlassView>
+              ) : (
+                <View
+                  style={[
+                    styles.day,
+                    selected
+                      ? [styles.daySelectedShadow, { backgroundColor: colors.primary }]
+                      : [styles.dayBorder, { backgroundColor: colors.surface, borderColor: colors.border }],
+                  ]}
+                >
+                  {content}
+                </View>
+              )}
             </Pressable>
           );
         })}
@@ -137,16 +160,21 @@ const createStyles = (ms: Metrics['ms']) =>
       flexDirection: 'row',
       gap: ms(8),
     },
-    day: {
+    dayPressable: {
       flex: 1,
+    },
+    day: {
       height: ms(80),
-      borderRadius: 999,
-      borderWidth: 1,
+      // About half the pill width (~44pt at the 428pt base width) for fully round ends.
+      // Native glass needs a real radius; 999 doesn't clamp like it does for a View.
+      borderRadius: ms(20),
       alignItems: 'center',
       paddingTop: ms(12),
     },
-    daySelected: {
-      borderWidth: 0,
+    dayBorder: {
+      borderWidth: 1,
+    },
+    daySelectedShadow: {
       boxShadow: '0 6px 12px rgba(110, 160, 40, 0.35)',
     },
     dayLetter: {

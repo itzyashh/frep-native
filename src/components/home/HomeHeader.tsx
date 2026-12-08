@@ -1,8 +1,10 @@
+import { GlassView } from 'expo-glass-effect';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/ThemedText';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { HAS_LIQUID_GLASS } from '@/utils/glass';
 import { useMetrics, type Metrics } from '@/utils/metrics';
 
 type HomeHeaderProps = {
@@ -32,14 +34,26 @@ export function HomeHeader({ title = "This week's plan", onMenuPress, onMenuLong
           if (event.nativeEvent.actionName === 'longpress') onMenuLongPress?.();
         }}
         hitSlop={8}
-        style={({ pressed }) => [
-          styles.menuButton,
-          { backgroundColor: colors.surface, borderColor: colors.border },
-          pressed && styles.pressed,
-        ]}
+        // Glass gives its own press feedback (`isInteractive`), so only dim the solid fallback.
+        style={({ pressed }) => [pressed && !HAS_LIQUID_GLASS && styles.pressed]}
       >
-        <MenuIcon color={colors.text} />
-        <ThemedText style={styles.menuLabel}>Menu</ThemedText>
+        {HAS_LIQUID_GLASS ? (
+          <GlassView glassEffectStyle="regular" isInteractive style={styles.menuButton}>
+            <MenuIcon color={colors.text} />
+            <ThemedText style={styles.menuLabel}>Menu</ThemedText>
+          </GlassView>
+        ) : (
+          <View
+            style={[
+              styles.menuButton,
+              styles.menuButtonSolid,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
+          >
+            <MenuIcon color={colors.text} />
+            <ThemedText style={styles.menuLabel}>Menu</ThemedText>
+          </View>
+        )}
       </Pressable>
     </View>
   );
@@ -84,6 +98,8 @@ const createStyles = (ms: Metrics['ms']) =>
       height: ms(36),
       paddingHorizontal: ms(16),
       borderRadius: ms(18),
+    },
+    menuButtonSolid: {
       borderWidth: 1,
     },
     pressed: {

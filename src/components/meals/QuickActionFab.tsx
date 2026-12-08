@@ -1,17 +1,15 @@
-import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
+import { GlassView } from 'expo-glass-effect';
 import { Image, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { HAS_LIQUID_GLASS } from '@/utils/glass';
 
 const SIZE = 56;
 const ICON_SIZE = 40;
 
 /** Same artwork as the middle tab icon in the `tabs` style; tinted per theme below. */
 const ICON = require('@/assets/images/tabs/quick-action.png');
-
-/** iOS 26+ only; Android and older iOS fall back to the solid button. */
-const HAS_GLASS = isLiquidGlassAvailable();
 
 /** Native bar height above the home indicator: iOS 26 floating bar, Android Material 3 nav bar. */
 const NATIVE_TAB_BAR_HEIGHT = Platform.select({ ios: 49, default: 80 });
@@ -56,7 +54,7 @@ export function QuickActionFab({ placement, onPress }: QuickActionFabProps) {
         hitSlop={4}
         style={({ pressed }) => [pressed && { transform: [{ scale: 0.94 }] }]}
       >
-        {HAS_GLASS ? (
+        {HAS_LIQUID_GLASS ? (
           // Same material as the native tab bar; `isInteractive` adds the system press shimmer.
           <GlassView glassEffectStyle="regular" isInteractive style={styles.fab}>
             <Image source={ICON} style={[styles.icon, { tintColor: colors.text }]} />
