@@ -1,17 +1,25 @@
-import { Text, View, StyleSheet } from "react-native";
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-export default function Index() {
+import { GradientBackground } from '@/components/GradientBackground';
+import { HomeHeader } from '@/components/home/HomeHeader';
+import { ThemedView } from '@/components/ThemedView';
+
+export default function HomeScreen() {
+  const insets = useSafeAreaInsets();
+
   return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
+    <ThemedView style={styles.container}>
+      <GradientBackground />
+      <View style={{ paddingTop: insets.top }}>
+        <HomeHeader />
+      </View>
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
   },
 });

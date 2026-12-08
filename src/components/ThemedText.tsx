@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     lineHeight: 34,
-    fontWeight: '500',
+    fontWeight: '400',
   },
   // e.g. "Wednesday, 9 Dec"
   subtitle: {
