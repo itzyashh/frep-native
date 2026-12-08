@@ -1,7 +1,7 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
 
@@ -10,18 +10,42 @@ const SIZE = 56;
 /** iOS 26+ only; Android and older iOS fall back to the solid button. */
 const HAS_GLASS = isLiquidGlassAvailable();
 
-/** Extra scroll padding screens should add so content can scroll clear of the button. */
-export const QUICK_ACTION_FAB_CLEARANCE = SIZE + 24;
+/** Native bar height above the home indicator: iOS 26 floating bar, Android Material 3 nav bar. */
+const NATIVE_TAB_BAR_HEIGHT = Platform.select({ ios: 49, default: 80 });
+
+/** How far the centred button rises above the bar's top edge. */
+const RISE = SIZE / 2 - 4;
 
 /**
- * Floating action button pinned bottom-right of a tab screen, above the native tab bar.
- * `SafeAreaView` reads this screen's own bottom safe area, which on iOS includes the tab bar.
+ * - `corner`: bottom-right of a screen, above the tab bar. Render it inside the screen; the
+ *   screen's bottom safe area already includes the native tab bar.
+ * - `center`: over the tab bar's blank middle slot. Render it after `NativeTabs` in the tabs
+ *   layout so it draws on top of the bar.
  */
-export function QuickActionFab({ onPress }: { onPress?: () => void }) {
+export type QuickActionFabPlacement = 'corner' | 'center';
+
+/** Extra scroll padding a screen should add so its content can scroll clear of the button. */
+export const QUICK_ACTION_FAB_CLEARANCE: Record<QuickActionFabPlacement, number> = {
+  corner: SIZE + 24,
+  center: RISE + 16,
+};
+
+type QuickActionFabProps = {
+  placement: QuickActionFabPlacement;
+  onPress?: () => void;
+};
+
+export function QuickActionFab({ placement, onPress }: QuickActionFabProps) {
   const colors = useThemeColors();
+  const insets = useSafeAreaInsets();
+
+  const position =
+    placement === 'corner'
+      ? { bottom: insets.bottom + 16, right: 16 }
+      : { bottom: insets.bottom + NATIVE_TAB_BAR_HEIGHT - SIZE + RISE, left: 0, right: 0 };
 
   return (
-    <SafeAreaView edges={['bottom']} pointerEvents="box-none" style={styles.container}>
+    <View pointerEvents="box-none" style={[styles.container, position]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Quick actions"
@@ -35,24 +59,27 @@ export function QuickActionFab({ onPress }: { onPress?: () => void }) {
             <MaterialCommunityIcons name="silverware-fork-knife" size={24} color={colors.text} />
           </GlassView>
         ) : (
-          <View style={[styles.fab, styles.solid, { backgroundColor: colors.fab }]}>
+          <View
+            style={[
+              styles.fab,
+              styles.solid,
+              { backgroundColor: colors.fab, borderColor: colors.background },
+            ]}
+          >
             <MaterialCommunityIcons name="silverware-fork-knife" size={24} color={colors.fabIcon} />
           </View>
         )}
       </Pressable>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    alignItems: 'flex-end',
-    paddingHorizontal: 16,
-    paddingBottom: 16,
+    alignItems: 'center',
+    zIndex: 10,
+    elevation: 10,
   },
   fab: {
     width: SIZE,
@@ -62,6 +89,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   solid: {
+    borderWidth: 3,
     boxShadow: '0 6px 16px rgba(0, 0, 0, 0.25)',
   },
 });

@@ -10,11 +10,19 @@ import { QUICK_ACTION_FAB_CLEARANCE, QuickActionFab } from '@/components/meals/Q
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import { mockMeals } from '@/data/mockMeals';
+import { cycleTabBarStyle, useTabBarStyle } from '@/state/tabBarStyle';
 import type { MealStatus } from '@/types/meals';
 import { addDays, formatLongDate, getWeekDays, startOfDay, startOfWeek, toDateKey } from '@/utils/date';
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
+  const tabBarStyle = useTabBarStyle();
+  const fabClearance =
+    tabBarStyle === 'floating'
+      ? QUICK_ACTION_FAB_CLEARANCE.corner
+      : tabBarStyle === 'centered'
+        ? QUICK_ACTION_FAB_CLEARANCE.center
+        : 0;
   const [selectedDate, setSelectedDate] = useState(() => startOfDay(new Date()));
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
   const [favorites, setFavorites] = useState<ReadonlySet<string>>(() => new Set());
@@ -52,7 +60,8 @@ export default function HomeScreen() {
       <View style={[styles.pinned, scrolled && styles.pinnedShadow]}>
         <View style={[styles.pinnedInner, { paddingTop: insets.top }]}>
           <GradientBackground />
-          <HomeHeader />
+          {/* Long-press Menu switches tab bar style while we compare the three layouts. */}
+          <HomeHeader onMenuLongPress={cycleTabBarStyle} />
           <View style={styles.dayPicker}>
             <DayPicker
               weekStart={weekStart}
@@ -70,7 +79,7 @@ export default function HomeScreen() {
       </View>
 
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={{ paddingBottom: 24 + fabClearance }}
         // iOS: insets content for the floating native tab bar.
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -96,7 +105,7 @@ export default function HomeScreen() {
       </ScrollView>
 
       {/* TODO: wire to the real quick action. */}
-      <QuickActionFab />
+      {tabBarStyle === 'floating' && <QuickActionFab placement="corner" />}
     </ThemedView>
   );
 }
@@ -104,9 +113,6 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  scrollContent: {
-    paddingBottom: 24 + QUICK_ACTION_FAB_CLEARANCE,
   },
   pinned: {
     zIndex: 1,

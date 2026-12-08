@@ -8,9 +8,10 @@ import { useMetrics, type Metrics } from '@/utils/metrics';
 type HomeHeaderProps = {
   title?: string;
   onMenuPress?: () => void;
+  onMenuLongPress?: () => void;
 };
 
-export function HomeHeader({ title = "This week's plan", onMenuPress }: HomeHeaderProps) {
+export function HomeHeader({ title = "This week's plan", onMenuPress, onMenuLongPress }: HomeHeaderProps) {
   const colors = useThemeColors();
   const styles = useStyles();
 
@@ -24,6 +25,12 @@ export function HomeHeader({ title = "This week's plan", onMenuPress }: HomeHead
         accessibilityRole="button"
         accessibilityLabel="Open menu"
         onPress={onMenuPress}
+        onLongPress={onMenuLongPress}
+        // Screen-reader equivalent of the long press.
+        accessibilityActions={onMenuLongPress ? [{ name: 'longpress', label: 'Switch tab bar style' }] : undefined}
+        onAccessibilityAction={(event) => {
+          if (event.nativeEvent.actionName === 'longpress') onMenuLongPress?.();
+        }}
         hitSlop={8}
         style={({ pressed }) => [
           styles.menuButton,
