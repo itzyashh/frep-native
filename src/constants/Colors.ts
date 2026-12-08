@@ -26,6 +26,7 @@ const light = {
   textSecondary: '#555555',
   textMuted: '#8A8A8A', // inactive tabs, day letters
   textInverse: '#FFFFFF',
+  textInverseOnPrimary: '#FFFFFF', // text on primary green (selected day)
   sectionLabel: '#6B6B6B', // "BREAKFAST"
 
   // Borders & dividers
@@ -35,6 +36,7 @@ const light = {
 
   // Accents
   accent: '#F2C14E', // clock badges on day pills
+  badgeIcon: '#1A1A1A', // clock icon on the yellow badge
   star: '#F5B731', // rating star
   vegIndicator: '#2E8B3A', // veg square marker
   heart: '#FFFFFF',
@@ -81,6 +83,7 @@ const dark: ThemeColors = {
   textSecondary: '#BDBDBD',
   textMuted: '#8A8A8A',
   textInverse: '#1A1A1A',
+  textInverseOnPrimary: '#FFFFFF',
   sectionLabel: '#9E9E9E',
 
   // Borders & dividers
@@ -90,6 +93,7 @@ const dark: ThemeColors = {
 
   // Accents
   accent: '#F2C14E',
+  badgeIcon: '#1A1A1A',
   star: '#F5B731',
   vegIndicator: '#4CAF50',
   heart: '#FFFFFF',

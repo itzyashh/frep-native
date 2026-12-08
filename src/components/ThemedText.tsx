@@ -1,6 +1,7 @@
 import { StyleSheet, Text, type TextProps } from 'react-native';
 
 import type { ThemeColor } from '@/constants/Colors';
+import { Fonts } from '@/constants/Fonts';
 import { useThemeColor } from '@/hooks/useThemeColors';
 
 export type ThemedTextProps = TextProps & {
@@ -37,47 +38,47 @@ const styles = StyleSheet.create({
   default: {
     fontSize: 16,
     lineHeight: 24,
-    fontWeight: '400',
+    fontFamily: Fonts.regular,
   },
   // Screen title, e.g. "This week's plan"
   title: {
     fontSize: 28,
     lineHeight: 34,
-    fontWeight: '400',
+    fontFamily: Fonts.regular,
   },
   // e.g. "Wednesday, 9 Dec"
   subtitle: {
     fontSize: 20,
     lineHeight: 28,
-    fontWeight: '400',
+    fontFamily: Fonts.regular,
   },
   // Card headings, e.g. "Hara Pyaz Paratha"
   heading: {
     fontSize: 20,
     lineHeight: 26,
-    fontWeight: '700',
+    fontFamily: Fonts.bold,
   },
   // Section dividers, e.g. "BREAKFAST"
   sectionLabel: {
     fontSize: 13,
     lineHeight: 18,
-    fontWeight: '700',
+    fontFamily: Fonts.bold,
     letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
   small: {
     fontSize: 14,
     lineHeight: 20,
-    fontWeight: '400',
+    fontFamily: Fonts.regular,
   },
   smallBold: {
     fontSize: 14,
     lineHeight: 20,
-    fontWeight: '700',
+    fontFamily: Fonts.bold,
   },
   link: {
     fontSize: 16,
     lineHeight: 24,
-    fontWeight: '500',
+    fontFamily: Fonts.medium,
   },
 });
