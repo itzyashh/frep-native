@@ -1,9 +1,12 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/ThemedText';
 import { Fonts } from '@/constants/Fonts';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import { getWeekDays, isSameDay, startOfDay, toDateKey, weekdayInitial } from '@/utils/date';
+import { useMetrics, type Metrics } from '@/utils/metrics';
 
 type DayPickerProps = {
   /** Monday of the week to show. */
@@ -25,6 +28,7 @@ export function DayPicker({
   markedDates,
 }: DayPickerProps) {
   const colors = useThemeColors();
+  const styles = useStyles();
   const today = startOfDay(new Date());
 
   return (
@@ -79,6 +83,8 @@ function ArrowButton({
   color: string;
   onPress: () => void;
 }) {
+  const styles = useStyles();
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -87,116 +93,84 @@ function ArrowButton({
       hitSlop={8}
       style={({ pressed }) => [styles.arrow, pressed && styles.pressed]}
     >
-      {/* CSS-border triangle */}
-      <View
-        style={[
-          styles.triangle,
-          direction === 'left'
-            ? { borderRightWidth: 9, borderRightColor: color }
-            : { borderLeftWidth: 9, borderLeftColor: color },
-        ]}
-      />
+      <Ionicons name={direction === 'left' ? 'caret-back' : 'caret-forward'} size={18} color={color} />
     </Pressable>
   );
 }
 
-/** Yellow circle with a small clock drawn from views. */
+/** Yellow circle with a clock icon. */
 function ClockBadge() {
   const colors = useThemeColors();
-  const ink = colors.badgeIcon;
+  const styles = useStyles();
+  const { ms } = useMetrics();
 
   return (
     <View style={[styles.badge, { backgroundColor: colors.accent }]}>
-      <View style={[styles.clockFace, { borderColor: ink }]}>
-        <View style={[styles.clockHandHour, { backgroundColor: ink }]} />
-        <View style={[styles.clockHandMinute, { backgroundColor: ink }]} />
-      </View>
+      <Ionicons name="time-outline" size={ms(13)} color={colors.badgeIcon} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 4,
-  },
-  arrow: {
-    width: 32,
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pressed: {
-    opacity: 0.5,
-  },
-  triangle: {
-    width: 0,
-    height: 0,
-    borderTopWidth: 7,
-    borderBottomWidth: 7,
-    borderTopColor: 'transparent',
-    borderBottomColor: 'transparent',
-  },
-  days: {
-    flex: 1,
-    flexDirection: 'row',
-    gap: 8,
-  },
-  day: {
-    flex: 1,
-    height: 80,
-    borderRadius: 999,
-    borderWidth: 1,
-    alignItems: 'center',
-    paddingTop: 12,
-  },
-  daySelected: {
-    borderWidth: 0,
-    boxShadow: '0 6px 12px rgba(110, 160, 40, 0.35)',
-  },
-  dayLetter: {
-    fontSize: 14,
-    lineHeight: 18,
-  },
-  dayNumber: {
-    fontSize: 20,
-    lineHeight: 26,
-  },
-  bold: {
-    fontFamily: Fonts.bold,
-  },
-  badgeSlot: {
-    height: 20,
-    marginTop: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  badge: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  clockFace: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    borderWidth: 1.2,
-  },
-  clockHandHour: {
-    position: 'absolute',
-    left: 3.3,
-    top: 1,
-    width: 1.2,
-    height: 3.2,
-  },
-  clockHandMinute: {
-    position: 'absolute',
-    left: 3.3,
-    top: 3.6,
-    width: 2.6,
-    height: 1.2,
-  },
-});
+function useStyles() {
+  const { ms } = useMetrics();
+  return useMemo(() => createStyles(ms), [ms]);
+}
+
+const createStyles = (ms: Metrics['ms']) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 4,
+    },
+    arrow: {
+      width: 32,
+      height: 44,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    pressed: {
+      opacity: 0.5,
+    },
+    days: {
+      flex: 1,
+      flexDirection: 'row',
+      gap: ms(8),
+    },
+    day: {
+      flex: 1,
+      height: ms(80),
+      borderRadius: 999,
+      borderWidth: 1,
+      alignItems: 'center',
+      paddingTop: ms(12),
+    },
+    daySelected: {
+      borderWidth: 0,
+      boxShadow: '0 6px 12px rgba(110, 160, 40, 0.35)',
+    },
+    dayLetter: {
+      fontSize: 12,
+      lineHeight: 16,
+    },
+    dayNumber: {
+      fontSize: 16,
+      lineHeight: 22,
+    },
+    bold: {
+      fontFamily: Fonts.bold,
+    },
+    badgeSlot: {
+      height: ms(20),
+      marginTop: ms(2),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    badge: {
+      width: ms(18),
+      height: ms(18),
+      borderRadius: ms(9),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+  });

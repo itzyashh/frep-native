@@ -1,9 +1,10 @@
 import { StyleSheet, View, type ViewProps } from 'react-native';
 
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { useMetrics } from '@/utils/metrics';
 
 export type GradientBackgroundProps = ViewProps & {
-  /** Height of the gradient area, measured from the top of the screen. */
+  /** Height of the gradient area from the top of the screen (default scales from 420). */
   height?: number;
 };
 
@@ -11,8 +12,9 @@ export type GradientBackgroundProps = ViewProps & {
  * Lime-to-background header gradient, drawn behind screen content.
  * Uses React Native's built-in CSS `linear-gradient` support.
  */
-export function GradientBackground({ height = 420, style, ...rest }: GradientBackgroundProps) {
+export function GradientBackground({ height, style, ...rest }: GradientBackgroundProps) {
   const { headerGradient } = useThemeColors();
+  const { ms } = useMetrics();
   const [top, middle, bottom] = headerGradient;
 
   return (
@@ -20,7 +22,7 @@ export function GradientBackground({ height = 420, style, ...rest }: GradientBac
       pointerEvents="none"
       style={[
         styles.gradient,
-        { height, backgroundImage: `linear-gradient(180deg, ${top} 0%, ${middle} 55%, ${bottom} 100%)` },
+        { height: height ?? ms(420), backgroundImage: `linear-gradient(180deg, ${top} 0%, ${middle} 55%, ${bottom} 100%)` },
         style,
       ]}
       {...rest}

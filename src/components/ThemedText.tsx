@@ -36,49 +36,49 @@ export function ThemedText({
 const styles = StyleSheet.create({
   // Body text, e.g. "Week one is done. One tap helps us get it right."
   default: {
-    fontSize: 16,
-    lineHeight: 24,
+    fontSize: 14,
+    lineHeight: 20,
     fontFamily: Fonts.regular,
   },
   // Screen title, e.g. "This week's plan"
   title: {
-    fontSize: 28,
-    lineHeight: 34,
+    fontSize: 20,
+    lineHeight: 26,
     fontFamily: Fonts.regular,
   },
   // e.g. "Wednesday, 9 Dec"
   subtitle: {
-    fontSize: 20,
-    lineHeight: 28,
+    fontSize: 16,
+    lineHeight: 22,
     fontFamily: Fonts.regular,
   },
   // Card headings, e.g. "Hara Pyaz Paratha"
   heading: {
-    fontSize: 20,
-    lineHeight: 26,
+    fontSize: 17,
+    lineHeight: 22,
     fontFamily: Fonts.bold,
   },
   // Section dividers, e.g. "BREAKFAST"
   sectionLabel: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 11,
+    lineHeight: 16,
     fontFamily: Fonts.bold,
     letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
   small: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 12,
+    lineHeight: 16,
     fontFamily: Fonts.regular,
   },
   smallBold: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 12,
+    lineHeight: 16,
     fontFamily: Fonts.bold,
   },
   link: {
-    fontSize: 16,
-    lineHeight: 24,
+    fontSize: 14,
+    lineHeight: 20,
     fontFamily: Fonts.medium,
   },
 });
