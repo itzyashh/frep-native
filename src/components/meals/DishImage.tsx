@@ -5,20 +5,21 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useThemeColors } from '@/hooks/useThemeColors';
 
 type DishImageProps = {
-  uri?: string;
+  /** Bundled image (`require(...)`) or remote URL. */
+  source?: number | string;
   style?: StyleProp<ViewStyle>;
   /** Placeholder icon size. */
   iconSize?: number;
 };
 
 /** Dish photo, or a themed placeholder when there is no image yet. */
-export function DishImage({ uri, style, iconSize = 32 }: DishImageProps) {
+export function DishImage({ source, style, iconSize = 32 }: DishImageProps) {
   const colors = useThemeColors();
 
   return (
     <View style={[styles.container, { backgroundColor: colors.primaryLight }, style]}>
-      {uri ? (
-        <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
+      {source != null ? (
+        <Image source={typeof source === 'string' ? { uri: source } : source} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} />
       ) : (
         <Ionicons name="restaurant-outline" size={iconSize} color={colors.primaryBorder} accessibilityElementsHidden importantForAccessibility="no" />
       )}

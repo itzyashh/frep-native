@@ -49,7 +49,7 @@ export function MainDishCard({
       )}
 
       <View>
-        <DishImage uri={dish.image} style={styles.image} iconSize={48} />
+        <DishImage source={dish.image} style={styles.image} iconSize={48} />
         <View style={styles.marker}>
           <DietMarker diet={dish.diet} />
         </View>

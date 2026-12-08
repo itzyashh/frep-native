@@ -19,6 +19,7 @@ export default function HomeScreen() {
   const [favorites, setFavorites] = useState<ReadonlySet<string>>(() => new Set());
   // Keyed by `${dateKey}:${mealId}` so each day keeps its own status.
   const [statuses, setStatuses] = useState<Record<string, MealStatus>>({});
+  const [scrolled, setScrolled] = useState(false);
 
   // TODO: replace with real data (days that still have meals to log).
   const markedDates = useMemo(
@@ -43,25 +44,39 @@ export default function HomeScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <ScrollView
-        contentContainerStyle={{ paddingTop: insets.top, paddingBottom: insets.bottom + 32 }}
-        showsVerticalScrollIndicator={false}
-      >
-        <GradientBackground />
-        <HomeHeader />
-        <View style={styles.dayPicker}>
-          <DayPicker
-            weekStart={weekStart}
-            selectedDate={selectedDate}
-            onSelectDate={setSelectedDate}
-            onPrevWeek={() => changeWeek(-1)}
-            onNextWeek={() => changeWeek(1)}
-            markedDates={markedDates}
-          />
+      {/* Fixed gradient behind the scrolling content. */}
+      <GradientBackground />
+
+      {/* Pinned header: draws the same gradient (aligned at top: 0) so content scrolls underneath it. */}
+      <View style={[styles.pinned, scrolled && styles.pinnedShadow]}>
+        <View style={[styles.pinnedInner, { paddingTop: insets.top }]}>
+          <GradientBackground />
+          <HomeHeader />
+          <View style={styles.dayPicker}>
+            <DayPicker
+              weekStart={weekStart}
+              selectedDate={selectedDate}
+              onSelectDate={setSelectedDate}
+              onPrevWeek={() => changeWeek(-1)}
+              onNextWeek={() => changeWeek(1)}
+              markedDates={markedDates}
+            />
+          </View>
+          <ThemedText type="subtitle" style={styles.selectedDate}>
+            {formatLongDate(selectedDate)}
+          </ThemedText>
         </View>
-        <ThemedText type="subtitle" style={styles.selectedDate}>
-          {formatLongDate(selectedDate)}
-        </ThemedText>
+      </View>
+
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={16}
+        onScroll={(e) => {
+          const isScrolled = e.nativeEvent.contentOffset.y > 4;
+          if (isScrolled !== scrolled) setScrolled(isScrolled);
+        }}
+      >
 
         <View style={styles.meals}>
           {mockMeals.map((meal) => (
@@ -84,15 +99,25 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  pinned: {
+    zIndex: 1,
+  },
+  pinnedShadow: {
+    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
+  },
+  pinnedInner: {
+    overflow: 'hidden',
+    paddingBottom: 12,
+  },
   dayPicker: {
     marginTop: 16,
   },
   selectedDate: {
-    marginTop: 24,
+    marginTop: 20,
     paddingHorizontal: 16,
   },
   meals: {
-    marginTop: 20,
+    marginTop: 8,
     paddingHorizontal: 16,
     gap: 32,
   },

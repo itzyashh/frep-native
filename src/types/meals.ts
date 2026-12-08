@@ -3,8 +3,8 @@ export type Diet = 'veg' | 'egg' | 'nonVeg';
 export type Dish = {
   id: string;
   name: string;
-  /** Remote image URL. A placeholder is shown when missing. */
-  image?: string;
+  /** Bundled image (`require(...)`) or remote URL. A placeholder is shown when missing. */
+  image?: number | string;
   rating?: number;
   tags: string[];
   diet: Diet;

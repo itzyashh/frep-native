@@ -28,7 +28,7 @@ export function SideDishCard({ dish, onMorePress }: SideDishCardProps) {
       ]}
     >
       <View>
-        <DishImage uri={dish.image} style={styles.thumb} iconSize={22} />
+        <DishImage source={dish.image} style={styles.thumb} iconSize={22} />
         <View style={styles.marker}>
           <DietMarker diet={dish.diet} size={16} />
         </View>
