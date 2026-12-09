@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -105,7 +105,10 @@ export default function DishDetailScreen() {
 
       {/* Photo, behind the scrolling sheet. */}
       <Animated.View style={[styles.hero, { height: heroHeight }, heroStyle]}>
-        <DishImage source={dish.image} style={StyleSheet.absoluteFill} iconSize={64} />
+        {/* Lands the zoom transition from the meal card's photo (iOS 18+). */}
+        <Link.AppleZoomTarget>
+          <DishImage source={dish.image} style={StyleSheet.absoluteFill} iconSize={64} />
+        </Link.AppleZoomTarget>
         <View style={styles.heroScrim} pointerEvents="none" />
         <ThemedText
           type="small"
