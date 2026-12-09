@@ -8,7 +8,7 @@ import { useThemeColors } from '@/hooks/useThemeColors';
 import { useTabBarStyle } from '@/state/tabBarStyle';
 
 /** Android draws every tab icon at 24dp by default; the plate icon gets much more room. */
-const QUICK_ICON_SIZE_ANDROID = 36;
+const BITES_ICON_SIZE_ANDROID = 36;
 /** The other tab icons, slightly up from the 24dp default. */
 const TAB_ICON_SIZE_ANDROID = 27;
 
@@ -16,7 +16,7 @@ const TAB_ICON_SIZE_ANDROID = 27;
  * Platform-native tab bar: Liquid Glass on iOS 26+, Material 3 bottom navigation on Android.
  * Icons: SF Symbols (`sf`) on iOS, Material Symbols (`md`) on Android (Meals uses a vector icon on iOS).
  *
- * The middle `quick` tab changes with the tab bar style (long-press Menu on Meals to switch):
+ * The middle `bites` tab (short cooking videos) changes with the tab bar style (long-press Menu on Meals to switch):
  * hidden for `floating`, a blank disabled slot under the glass button for `centered`,
  * an icon-only fork & knife tab for `tabs`.
  */
@@ -76,11 +76,11 @@ export default function TabsLayout() {
         </NativeTabs.Trigger>
 
         <NativeTabs.Trigger
-          name="quick"
+          name="bites"
           hidden={style === 'floating'}
           disabled={style === 'centered'}
-          accessibilityLabel={style === 'tabs' ? 'Quick actions' : ''}
-          unstable_nativeProps={style === 'tabs' ? androidIconSize(QUICK_ICON_SIZE_ANDROID) : tabIconProps}
+          accessibilityLabel={style === 'tabs' ? 'Bites' : ''}
+          unstable_nativeProps={style === 'tabs' ? androidIconSize(BITES_ICON_SIZE_ANDROID) : tabIconProps}
         >
           {style === 'tabs' && (
             // Custom crossed fork & knife in a plate; `template` tints it like the other tab icons.
