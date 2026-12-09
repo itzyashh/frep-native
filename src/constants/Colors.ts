@@ -48,6 +48,12 @@ const light = {
   heart: '#FFFFFF',
   secondary: '#5B4CE0', // purple pill (status bar)
 
+  // Nutrition icons (dish detail)
+  calories: '#F0701A',
+  protein: '#7B5CD6',
+  fat: '#E8B10E',
+  carbs: '#D9861F',
+
   // Tab bar
   tabBarBackground: '#FFFFFF',
   tabActive: '#2E6B34',
@@ -110,6 +116,12 @@ const dark: ThemeColors = {
   highlightText: '#1A1400',
   heart: '#FFFFFF',
   secondary: '#7B6EF0',
+
+  // Nutrition icons (dish detail)
+  calories: '#FF8A3D',
+  protein: '#A08BF0',
+  fat: '#F5C842',
+  carbs: '#F0A040',
 
   // Tab bar
   tabBarBackground: '#1E1E1E',

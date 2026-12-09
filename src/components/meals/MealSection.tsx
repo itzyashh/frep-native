@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/ThemedText';
@@ -41,13 +42,14 @@ export function MealSection({
 
       <MainDishCard
         dish={meal.main}
+        onPress={() => openDish(meal.main.id)}
         reminder={meal.reminder}
         isFavorite={isFavorite(meal.main.id)}
         onToggleFavorite={() => onToggleFavorite(meal.main.id)}
       />
 
       {meal.sides.map((dish) => (
-        <SideDishCard key={dish.id} dish={dish} />
+        <SideDishCard key={dish.id} dish={dish} onPress={() => openDish(dish.id)} />
       ))}
 
       {meal.sides.length < maxSides && <AddSideDishButton onPress={onAddSideDish} />}
@@ -55,6 +57,10 @@ export function MealSection({
       <MealActions status={status} onSkip={() => toggle('skipped')} onMarkEaten={() => toggle('eaten')} />
     </View>
   );
+}
+
+function openDish(id: string) {
+  router.push({ pathname: '/dish/[id]', params: { id } });
 }
 
 const styles = StyleSheet.create({

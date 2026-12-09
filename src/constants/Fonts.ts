@@ -1,4 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import {
   Onest_300Light,
   Onest_400Regular,
@@ -22,6 +23,7 @@ export const Fonts = {
 /** Font files to load at startup, keyed by family name (icon fonts included, so icons never pop in). */
 export const FontAssets = {
   ...Ionicons.font,
+  ...MaterialCommunityIcons.font,
   [Fonts.light]: Onest_300Light,
   [Fonts.regular]: Onest_400Regular,
   [Fonts.medium]: Onest_500Medium,

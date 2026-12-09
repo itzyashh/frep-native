@@ -17,6 +17,8 @@ type MainDishCardProps = {
   reminder?: string;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  /** Opens the dish detail. */
+  onPress?: () => void;
   onMorePress?: () => void;
 };
 
@@ -25,6 +27,7 @@ export function MainDishCard({
   reminder,
   isFavorite,
   onToggleFavorite,
+  onPress,
   onMorePress,
 }: MainDishCardProps) {
   const colors = useThemeColors();
@@ -32,11 +35,15 @@ export function MainDishCard({
   const highlighted = !!reminder || dish.needsPrep;
 
   return (
-    <View
-      style={[
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint="Opens dish details"
+      onPress={onPress}
+      style={({ pressed }) => [
         styles.card,
         { backgroundColor: colors.surface },
         highlighted && [styles.highlighted, { borderColor: colors.highlight }],
+        pressed && styles.pressed,
       ]}
     >
       {reminder && (
@@ -82,7 +89,7 @@ export function MainDishCard({
           <MoreButton label={dish.name} onPress={onMorePress} />
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
@@ -96,6 +103,9 @@ const createStyles = (ms: Metrics['ms']) =>
     card: {
       borderRadius: ms(18),
       overflow: 'hidden',
+    },
+    pressed: {
+      opacity: 0.85,
     },
     highlighted: {
       borderWidth: 2,

@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useThemeColors } from '@/hooks/useThemeColors';
 import type { Diet } from '@/types/meals';
 
-const LABELS: Record<Diet, string> = { veg: 'Vegetarian', egg: 'Contains egg', nonVeg: 'Non-vegetarian' };
+export const DIET_LABELS: Record<Diet, string> = { veg: 'Vegetarian', egg: 'Contains egg', nonVeg: 'Non-vegetarian' };
 
 /** Square-with-dot food marker (green veg, orange egg, red non-veg). */
 export function DietMarker({ diet, size = 22 }: { diet: Diet; size?: number }) {
@@ -13,7 +13,7 @@ export function DietMarker({ diet, size = 22 }: { diet: Diet; size?: number }) {
   return (
     <View
       accessible
-      accessibilityLabel={LABELS[diet]}
+      accessibilityLabel={DIET_LABELS[diet]}
       style={[
         styles.box,
         { width: size, height: size, borderRadius: size * 0.2, borderWidth: Math.max(1.5, size * 0.1), borderColor: color },

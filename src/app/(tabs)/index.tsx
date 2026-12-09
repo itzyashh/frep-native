@@ -12,6 +12,7 @@ import { ThemedView } from '@/components/ThemedView';
 import { Colors } from '@/constants/Colors';
 import { mockMeals } from '@/data/mockMeals';
 import { useThemeName } from '@/hooks/useThemeColors';
+import { toggleFavorite, useFavorites } from '@/state/favorites';
 import { cycleTabBarStyle, useTabBarStyle } from '@/state/tabBarStyle';
 import type { MealStatus } from '@/types/meals';
 import { addDays, formatLongDate, getWeekDays, startOfDay, startOfWeek, toDateKey } from '@/utils/date';
@@ -28,7 +29,7 @@ export default function HomeScreen() {
         : 0;
   const [selectedDate, setSelectedDate] = useState(() => startOfDay(new Date()));
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
-  const [favorites, setFavorites] = useState<ReadonlySet<string>>(() => new Set());
+  const favorites = useFavorites();
   // Keyed by `${dateKey}:${mealId}` so each day keeps its own status.
   const [statuses, setStatuses] = useState<Record<string, MealStatus>>({});
   const [scrolled, setScrolled] = useState(false);
@@ -43,14 +44,6 @@ export default function HomeScreen() {
     setWeekStart(addDays(weekStart, offset * 7));
     setSelectedDate((date) => addDays(date, offset * 7));
   };
-
-  const toggleFavorite = (dishId: string) =>
-    setFavorites((prev) => {
-      const next = new Set(prev);
-      if (next.has(dishId)) next.delete(dishId);
-      else next.add(dishId);
-      return next;
-    });
 
   const dateKey = toDateKey(selectedDate);
 

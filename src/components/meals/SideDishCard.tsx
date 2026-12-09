@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/ThemedText';
 import { useThemeColors } from '@/hooks/useThemeColors';
@@ -12,19 +12,25 @@ import { MoreButton, PrepClock, Rating, TagList } from './DishMeta';
 
 type SideDishCardProps = {
   dish: Dish;
+  /** Opens the dish detail. */
+  onPress?: () => void;
   onMorePress?: () => void;
 };
 
-export function SideDishCard({ dish, onMorePress }: SideDishCardProps) {
+export function SideDishCard({ dish, onPress, onMorePress }: SideDishCardProps) {
   const colors = useThemeColors();
   const styles = useStyles();
   const showMetaRow = dish.rating != null || dish.needsPrep;
 
   return (
-    <View
-      style={[
+    <Pressable
+      accessibilityRole="button"
+      accessibilityHint="Opens dish details"
+      onPress={onPress}
+      style={({ pressed }) => [
         styles.card,
         { backgroundColor: colors.surface, borderColor: dish.needsPrep ? colors.highlight : colors.surface },
+        pressed && { opacity: 0.85 },
       ]}
     >
       <View>
@@ -46,7 +52,7 @@ export function SideDishCard({ dish, onMorePress }: SideDishCardProps) {
       </View>
 
       <MoreButton label={dish.name} onPress={onMorePress} />
-    </View>
+    </Pressable>
   );
 }
 
