@@ -1,8 +1,10 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { GradientBackground } from '@/components/GradientBackground';
 import { QUICK_ACTION_FAB_CLEARANCE } from '@/components/meals/QuickActionFab';
+import { type AppLanguage, LanguageSheet, languageName } from '@/components/profile/LanguageSheet';
 import { SettingsGroup, type SettingsRow } from '@/components/profile/SettingsGroup';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
@@ -14,11 +16,8 @@ const USER = { name: 'Yash', phone: '+917719810905' };
 
 const initials = (name: string) => name.slice(0, 2).toUpperCase();
 
+// The "App language" group is built in the screen, since its row opens the language sheet.
 const GROUPS: { label: string; rows: SettingsRow[] }[] = [
-  {
-    label: 'App language',
-    rows: [{ icon: 'language-outline', title: 'Language', subtitle: 'App text and recipe steps', value: 'English' }],
-  },
   {
     label: 'Your cook',
     rows: [
@@ -48,6 +47,9 @@ export default function ProfileScreen() {
       : tabBarStyle === 'centered'
         ? QUICK_ACTION_FAB_CLEARANCE.center
         : 0;
+  // TODO: persist, and translate the app with it (only the label changes for now).
+  const [language, setLanguage] = useState<AppLanguage>('en');
+  const [languageSheetOpen, setLanguageSheetOpen] = useState(false);
 
   return (
     <ThemedView style={styles.container}>
@@ -82,11 +84,31 @@ export default function ProfileScreen() {
             </View>
           </View>
 
+          <SettingsGroup
+            label="App language"
+            rows={[
+              {
+                icon: 'language-outline',
+                title: 'Language',
+                subtitle: 'App text and recipe steps',
+                value: languageName(language),
+                onPress: () => setLanguageSheetOpen(true),
+              },
+            ]}
+          />
+
           {GROUPS.map((group) => (
             <SettingsGroup key={group.label} label={group.label} rows={group.rows} />
           ))}
         </View>
       </ScrollView>
+
+      <LanguageSheet
+        open={languageSheetOpen}
+        value={language}
+        onSave={setLanguage}
+        onClose={() => setLanguageSheetOpen(false)}
+      />
     </ThemedView>
   );
 }

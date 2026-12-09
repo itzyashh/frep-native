@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/ThemedText';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import type { Meal, MealStatus } from '@/types/meals';
+import type { Dish, Meal, MealStatus } from '@/types/meals';
 
 import { AddSideDishButton } from './AddSideDishButton';
 import { MainDishCard } from './MainDishCard';
@@ -16,6 +16,8 @@ type MealSectionProps = {
   onToggleFavorite: (dishId: string) => void;
   onStatusChange: (status: MealStatus) => void;
   onAddSideDish?: () => void;
+  /** The ⋯ button on a main or side dish. */
+  onDishMore?: (dish: Dish) => void;
   /** Max side dishes; the "add" button hides once reached. */
   maxSides?: number;
 };
@@ -27,6 +29,7 @@ export function MealSection({
   onToggleFavorite,
   onStatusChange,
   onAddSideDish,
+  onDishMore,
   maxSides = 3,
 }: MealSectionProps) {
   const colors = useThemeColors();
@@ -45,10 +48,16 @@ export function MealSection({
         reminder={meal.reminder}
         isFavorite={isFavorite(meal.main.id)}
         onToggleFavorite={() => onToggleFavorite(meal.main.id)}
+        onMorePress={onDishMore && (() => onDishMore(meal.main))}
       />
 
       {meal.sides.map((dish) => (
-        <SideDishCard key={dish.id} dish={dish} href={dishHref(dish.id)} />
+        <SideDishCard
+          key={dish.id}
+          dish={dish}
+          href={dishHref(dish.id)}
+          onMorePress={onDishMore && (() => onDishMore(dish))}
+        />
       ))}
 
       {meal.sides.length < maxSides && <AddSideDishButton onPress={onAddSideDish} />}

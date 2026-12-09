@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GradientBackground } from '@/components/GradientBackground';
 import { DayPicker } from '@/components/home/DayPicker';
 import { HomeHeader } from '@/components/home/HomeHeader';
+import { DishActionsSheet } from '@/components/meals/DishActionsSheet';
 import { MealSection } from '@/components/meals/MealSection';
 import { QUICK_ACTION_FAB_CLEARANCE, QuickActionFab } from '@/components/meals/QuickActionFab';
 import { ThemedText } from '@/components/ThemedText';
@@ -14,7 +15,7 @@ import { mockMeals } from '@/data/mockMeals';
 import { useThemeName } from '@/hooks/useThemeColors';
 import { toggleFavorite, useFavorites } from '@/state/favorites';
 import { cycleTabBarStyle, useTabBarStyle } from '@/state/tabBarStyle';
-import type { MealStatus } from '@/types/meals';
+import type { Dish, MealStatus, MealType } from '@/types/meals';
 import { addDays, formatLongDate, getWeekDays, startOfDay, startOfWeek, toDateKey } from '@/utils/date';
 
 export default function HomeScreen() {
@@ -33,6 +34,8 @@ export default function HomeScreen() {
   // Keyed by `${dateKey}:${mealId}` so each day keeps its own status.
   const [statuses, setStatuses] = useState<Record<string, MealStatus>>({});
   const [scrolled, setScrolled] = useState(false);
+  // The dish whose ⋯ was tapped, and which meal it belongs to; `null` keeps the sheet closed.
+  const [actionsFor, setActionsFor] = useState<{ dish: Dish; mealType: MealType } | null>(null);
 
   // TODO: replace with real data (days that still have meals to log).
   const markedDates = useMemo(
@@ -95,12 +98,24 @@ export default function HomeScreen() {
               onStatusChange={(status) => setStatuses((prev) => ({ ...prev, [`${dateKey}:${meal.id}`]: status }))}
               isFavorite={(id) => favorites.has(id)}
               onToggleFavorite={toggleFavorite}
+              onDishMore={(dish) => setActionsFor({ dish, mealType: meal.type })}
             />
           ))}
         </View>
       </ScrollView>
 
       {tabBarStyle === 'floating' && <QuickActionFab placement="corner" />}
+
+      <DishActionsSheet
+        dish={actionsFor?.dish ?? null}
+        subtitle={actionsFor ? `${selectedDate.toLocaleDateString('en-GB', { weekday: 'long' })} ${actionsFor.mealType}` : ''}
+        isFavorite={actionsFor ? favorites.has(actionsFor.dish.id) : false}
+        onToggleFavorite={() => actionsFor && toggleFavorite(actionsFor.dish.id)}
+        // TODO: open the swap picker / remove the dish from future plans.
+        onSwap={() => {}}
+        onNotForUs={() => {}}
+        onClose={() => setActionsFor(null)}
+      />
     </ThemedView>
   );
 }
