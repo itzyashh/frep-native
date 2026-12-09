@@ -9,7 +9,9 @@ import { MealSection } from '@/components/meals/MealSection';
 import { QUICK_ACTION_FAB_CLEARANCE, QuickActionFab } from '@/components/meals/QuickActionFab';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { Colors } from '@/constants/Colors';
 import { mockMeals } from '@/data/mockMeals';
+import { useThemeName } from '@/hooks/useThemeColors';
 import { cycleTabBarStyle, useTabBarStyle } from '@/state/tabBarStyle';
 import type { MealStatus } from '@/types/meals';
 import { addDays, formatLongDate, getWeekDays, startOfDay, startOfWeek, toDateKey } from '@/utils/date';
@@ -17,6 +19,7 @@ import { addDays, formatLongDate, getWeekDays, startOfDay, startOfWeek, toDateKe
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const tabBarStyle = useTabBarStyle();
+  const themeName = useThemeName();
   const fabClearance =
     tabBarStyle === 'floating'
       ? QUICK_ACTION_FAB_CLEARANCE.corner
@@ -57,8 +60,8 @@ export default function HomeScreen() {
       <GradientBackground />
 
       {/* Pinned header: draws the same gradient (aligned at top: 0) so content scrolls underneath it. */}
-      <View style={[styles.pinned]}>
-        <View style={[styles.pinnedInner, { paddingTop: insets.top }]}>
+      <View style={[styles.pinned, scrolled && [styles.pinnedRadius, themeName === 'dark' ? styles.pinnedEdgeDark : styles.pinnedEdgeLight]]}>
+        <View style={[styles.pinnedInner, { paddingTop: insets.top }, scrolled && styles.pinnedRadius]}>
           <GradientBackground />
           {/* Long-press Menu switches tab bar style while we compare the three layouts. */}
           <HomeHeader onMenuLongPress={cycleTabBarStyle} />
@@ -104,7 +107,6 @@ export default function HomeScreen() {
         </View>
       </ScrollView>
 
-      {/* TODO: wire to the real quick action. */}
       {tabBarStyle === 'floating' && <QuickActionFab placement="corner" />}
     </ThemedView>
   );
@@ -135,5 +137,28 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingHorizontal: 16,
     gap: 32,
+  },
+  pinnedRadius: {
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
+  },
+  // Once scrolled, the pinned header lifts off the content.
+  // Light: a soft green shadow. Dark: a green shadow is lost on near-black, so a thin green
+  // edge outlines the header and a black shadow adds depth.
+  pinnedEdgeLight: {
+    shadowColor: Colors.light.primaryDark,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 4,
+  },
+  pinnedEdgeDark: {
+    // borderBottomWidth: 1,
+    borderBottomColor: Colors.dark.primaryBorder,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.6,
+    shadowRadius: 10,
+    elevation: 6,
   },
 });

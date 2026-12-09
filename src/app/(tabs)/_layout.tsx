@@ -103,7 +103,7 @@ export default function TabsLayout() {
         </NativeTabs.Trigger>
       </NativeTabs>
 
-      {/* After NativeTabs so it draws over the bar. TODO: wire to the real quick action. */}
+      {/* After NativeTabs so it draws over the bar. Opens Bites, like the middle tab. */}
       {style === 'centered' && <QuickActionFab placement="center" />}
     </View>
   );

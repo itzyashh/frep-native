@@ -1,4 +1,5 @@
 import { GlassView } from 'expo-glass-effect';
+import { router } from 'expo-router';
 import { Image, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -33,6 +34,7 @@ export const QUICK_ACTION_FAB_CLEARANCE: Record<QuickActionFabPlacement, number>
 
 type QuickActionFabProps = {
   placement: QuickActionFabPlacement;
+  /** Defaults to opening Bites full screen (the Bites tab is hidden or disabled in these styles). */
   onPress?: () => void;
 };
 
@@ -49,8 +51,8 @@ export function QuickActionFab({ placement, onPress }: QuickActionFabProps) {
     <View pointerEvents="box-none" style={[styles.container, position]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Quick actions"
-        onPress={onPress}
+        accessibilityLabel="Open Bites"
+        onPress={onPress ?? (() => router.push('/bites-player'))}
         hitSlop={4}
         style={({ pressed }) => [pressed && { transform: [{ scale: 0.94 }] }]}
       >
