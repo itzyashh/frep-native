@@ -26,7 +26,7 @@ import { ThemedText } from '@/components/ThemedText';
 import { Fonts } from '@/constants/Fonts';
 import { getDishWithDetail } from '@/data/mockDishDetails';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { toggleFavorite, useFavorites } from '@/state/favorites';
+import { useFavoritesStore } from '@/state/favorites';
 import { useMetrics } from '@/utils/metrics';
 
 /** How far the sheet's rounded top overlaps the photo. */
@@ -39,7 +39,9 @@ export default function DishDetailScreen() {
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const { width, ms } = useMetrics();
-  const favorites = useFavorites();
+  // Selects one boolean, so toggling another dish doesn't re-render this screen.
+  const isFavorite = useFavoritesStore((s) => !!data && s.ids.has(data.dish.id));
+  const toggleFavorite = useFavoritesStore((s) => s.toggle);
   const [checkedEquipment, setCheckedEquipment] = useState<ReadonlySet<string>>(() => new Set());
   const [footerHeight, setFooterHeight] = useState(0);
   const [pastHero, setPastHero] = useState(false);
@@ -86,7 +88,6 @@ export default function DishDetailScreen() {
   }
 
   const { dish, mealType, detail } = data;
-  const isFavorite = favorites.has(dish.id);
 
   // TODO: open the step-by-step recipe once that screen exists.
   const openRecipe = () => {};

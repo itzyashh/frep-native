@@ -13,8 +13,8 @@ import { ThemedView } from '@/components/ThemedView';
 import { Colors } from '@/constants/Colors';
 import { mockMeals } from '@/data/mockMeals';
 import { useThemeName } from '@/hooks/useThemeColors';
-import { toggleFavorite, useFavorites } from '@/state/favorites';
-import { cycleTabBarStyle, useTabBarStyle } from '@/state/tabBarStyle';
+import { useFavoritesStore } from '@/state/favorites';
+import { useTabBarStyle, useTabBarStyleStore } from '@/state/tabBarStyle';
 import type { Dish, MealStatus, MealType } from '@/types/meals';
 import { addDays, formatLongDate, getWeekDays, startOfDay, startOfWeek, toDateKey } from '@/utils/date';
 
@@ -30,7 +30,9 @@ export default function HomeScreen() {
         : 0;
   const [selectedDate, setSelectedDate] = useState(() => startOfDay(new Date()));
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
-  const favorites = useFavorites();
+  const favorites = useFavoritesStore((s) => s.ids);
+  const toggleFavorite = useFavoritesStore((s) => s.toggle);
+  const cycleTabBarStyle = useTabBarStyleStore((s) => s.cycle);
   // Keyed by `${dateKey}:${mealId}` so each day keeps its own status.
   const [statuses, setStatuses] = useState<Record<string, MealStatus>>({});
   const [scrolled, setScrolled] = useState(false);
