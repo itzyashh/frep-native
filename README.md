@@ -1,56 +1,127 @@
-# Welcome to your Expo app 👋
+# Frep
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A weekly meal planner for Indian households, built with Expo and React Native. Plan each day's breakfast, lunch and dinner, open any dish for its ingredients and nutrition, and browse short cooking videos ("Bites").
 
-## Get started
+The UI uses platform-native pieces wherever it can: Liquid Glass tab bar and SwiftUI sheets on iOS 26+, Material 3 navigation and Compose sheets on Android.
 
-1. Install dependencies
+<p align="center">
+  <img src="docs/screenshots/meals.jpg" width="240" alt="Meals screen showing this week's plan with a breakfast paratha" />
+  &nbsp;
+  <img src="docs/screenshots/dish-detail.jpg" width="240" alt="Dish detail screen for Hara Pyaz Paratha" />
+  &nbsp;
+  <img src="docs/screenshots/bites.jpg" width="240" alt="Bites short-video feed" />
+</p>
 
-   ```bash
-   npm install
-   ```
+## Screens
 
-2. Start the app
+### Meals
 
-   ```bash
-   npx expo start
-   ```
+The home tab. A week strip with a pinned glass header picks the day; below it, each meal shows a main dish, its sides, and actions to skip the meal or mark it as eaten. Tap a dish to open it, tap the heart to favourite it, or tap ⋯ for more actions.
 
-In the output, you'll find options to open the app in a
+| Meals | Dish actions | Dark mode |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/meals.jpg" width="240" alt="Meals screen" /> | <img src="docs/screenshots/dish-actions.jpg" width="240" alt="Dish actions bottom sheet with Swap, Add to favourites and Not for us" /> | <img src="docs/screenshots/meals-dark.jpg" width="240" alt="Meals screen in dark mode" /> |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Dish detail
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+A full-bleed photo with a sheet that scrolls over it. Once the sheet reaches the top, the header turns solid and shows the dish name. The screen lists prep and cook times, rating, ingredients, equipment and nutrition, with a pinned "View recipe" button.
 
-## Get a fresh project
+| Overview | Ingredients (scrolled) | Dark mode |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/dish-detail.jpg" width="240" alt="Dish detail overview" /> | <img src="docs/screenshots/dish-ingredients.jpg" width="240" alt="Dish detail scrolled to the ingredients list with a collapsed header" /> | <img src="docs/screenshots/dish-detail-dark.jpg" width="240" alt="Dish detail in dark mode" /> |
 
-When you're ready, run:
+### Bites and Profile
+
+**Bites** is a full-height, swipe-up video feed of quick recipes, with like, save, recipe and share actions. **Profile** holds the user's cook, meal preferences and app language.
+
+| Bites | Profile |
+|:---:|:---:|
+| <img src="docs/screenshots/bites.jpg" width="240" alt="Bites video feed" /> | <img src="docs/screenshots/profile.jpg" width="240" alt="Profile screen with settings groups" /> |
+
+### Tab bar layouts
+
+We're comparing three ways to reach Bites. **Long-press the Menu button** on the Meals screen to cycle through them (the choice resets on reload):
+
+| `tabs` (default) | `floating` | `centered` |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/meals.jpg" width="240" alt="Five tabs with a fork and knife Bites tab in the middle" /> | <img src="docs/screenshots/tabbar-floating.jpg" width="240" alt="Four tabs with a glass Bites button in the bottom-right corner" /> | <img src="docs/screenshots/tabbar-centered.jpg" width="240" alt="Glass Bites button raised over the middle tab slot" /> |
+| Five tabs; the middle one is Bites. | Four tabs; a glass button on Meals opens Bites full screen. | A glass button over a blank middle slot, on every tab. |
+
+> Recipes and Pantry are placeholder tabs for now.
+
+## Tech stack
+
+| Area | Choice |
+|---|---|
+| Framework | [Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/), React Native 0.88, React 19.3, React Compiler |
+| Navigation | [Expo Router](https://docs.expo.dev/router/introduction/) with typed routes and `NativeTabs` |
+| Native UI | `@expo/ui` (SwiftUI `BottomSheet` on iOS, Jetpack Compose `ModalBottomSheet` on Android), `expo-glass-effect`, `expo-symbols` |
+| Media | `expo-image`, `expo-video` |
+| Animation | `react-native-reanimated` 4 and `react-native-worklets` |
+| Font | Onest via `@expo-google-fonts/onest` |
+| Language | TypeScript (strict) |
+
+All data is mocked in [src/data/](src/data/); there is no backend yet.
+
+## Getting started
+
+### Prerequisites
+
+- Node.js LTS and Yarn 1 (the repo pins `yarn@1.22.22`)
+- Xcode with an iOS 26+ simulator, and/or Android Studio with an emulator
+
+### Install and run
 
 ```bash
-npm run reset-project
+yarn install
+
+# Native modules (@expo/ui, expo-glass-effect, expo-video) need a development build, not Expo Go
+npx expo run:ios       # or: yarn ios
+npx expo run:android   # or: yarn android
+
+# After the first build, just start Metro
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+`ios/` and `android/` are generated by [Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/) and are git-ignored. Don't edit them by hand; change [app.json](app.json) or a config plugin instead.
 
-### Other setup steps
+To build in the cloud, use EAS: `npx eas-cli@latest build --profile development`.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Checks
 
-## Learn more
+Run both before opening a PR:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx expo lint
+npx tsc --noEmit
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project structure
 
-## Join the community
+```
+src/
+├── app/                    # Expo Router routes (every file is a screen)
+│   ├── _layout.tsx         # Root stack, font loading, splash screen
+│   ├── (tabs)/             # NativeTabs: Meals, Recipes, Bites, Pantry, Profile
+│   ├── dish/[id].tsx       # Dish detail
+│   └── bites-player.tsx    # Full-screen Bites (floating/centered layouts)
+├── components/
+│   ├── home/               # Header and week day picker
+│   ├── meals/              # Meal sections, dish cards, actions sheet, FAB
+│   ├── dish/               # Dish detail building blocks
+│   ├── bites/              # Video feed
+│   ├── profile/            # Settings groups, language sheet
+│   └── NativeSheet/        # Platform sheet (.ios.tsx = SwiftUI, .tsx = Compose)
+├── constants/              # Colors (light/dark), fonts
+├── data/                   # Mock meals, dish details and bites
+├── hooks/                  # Theme hooks
+├── state/                  # Small external stores (favourites, tab bar style)
+├── types/                  # Meal and bite types
+└── utils/                  # Dates, responsive metrics, glass helpers
+```
 
-Join our community of developers creating universal apps.
+Keep non-route code out of `src/app/`. Import from `src` with the `@/` alias, e.g. `@/components/ThemedText`.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Credits
+
+Meal photos and Bites clips are placeholders. See [assets/images/meals/CREDITS.md](assets/images/meals/CREDITS.md) and [assets/videos/CREDITS.md](assets/videos/CREDITS.md) for sources and licenses, and replace them before release.
