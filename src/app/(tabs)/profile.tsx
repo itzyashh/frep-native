@@ -3,13 +3,13 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { GradientBackground } from '@/components/GradientBackground';
-import { QUICK_ACTION_FAB_CLEARANCE } from '@/components/meals/QuickActionFab';
 import { type AppLanguage, LanguageSheet, languageName } from '@/components/profile/LanguageSheet';
 import { SettingsGroup, type SettingsRow } from '@/components/profile/SettingsGroup';
+import { TabScreenHeader } from '@/components/TabScreenHeader';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { useTabBarClearance } from '@/hooks/useTabBarClearance';
 import { useThemeColors } from '@/hooks/useThemeColors';
-import { useTabBarStyle } from '@/state/tabBarStyle';
 
 // Demo data — no backend yet.
 const USER = { name: 'Yash', phone: '+917719810905' };
@@ -40,13 +40,7 @@ const GROUPS: { label: string; rows: SettingsRow[] }[] = [
 
 export default function ProfileScreen() {
   const colors = useThemeColors();
-  const tabBarStyle = useTabBarStyle();
-  const bottomClearance =
-    tabBarStyle === 'floating'
-      ? QUICK_ACTION_FAB_CLEARANCE.corner
-      : tabBarStyle === 'centered'
-        ? QUICK_ACTION_FAB_CLEARANCE.center
-        : 0;
+  const bottomClearance = useTabBarClearance();
   // TODO: persist, and translate the app with it (only the label changes for now).
   const [language, setLanguage] = useState<AppLanguage>('en');
   const [languageSheetOpen, setLanguageSheetOpen] = useState(false);
@@ -59,9 +53,7 @@ export default function ProfileScreen() {
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
       >
-        <ThemedText type="title" style={styles.title}>
-          Profile
-        </ThemedText>
+        <TabScreenHeader title="Profile" />
 
         <View style={styles.content}>
           <View style={[styles.userCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
@@ -115,7 +107,6 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  title: { paddingHorizontal: 16, paddingVertical: 8 },
   content: { paddingHorizontal: 16, paddingTop: 8, gap: 24 },
   userCard: {
     flexDirection: 'row',
