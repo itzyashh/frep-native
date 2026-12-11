@@ -4,6 +4,8 @@ A weekly meal planner for Indian households, built with Expo and React Native. P
 
 The UI uses platform-native pieces wherever it can: Liquid Glass tab bar and SwiftUI sheets on iOS 26+, Material 3 navigation and Compose sheets on Android.
 
+For the before and after screenshots and the reasoning behind the bottom bar, middle button and bottom sheet, see [NOTE.md](NOTE.md).
+
 <p align="center">
   <img src="docs/screenshots/meals.jpg" width="240" alt="Meals screen showing this week's plan with a breakfast paratha" />
   &nbsp;
